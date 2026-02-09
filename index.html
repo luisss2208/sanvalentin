@@ -1,45 +1,61 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>¿San Valentín? 💘</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Para ti, amorcin 💖</title>
+
   <style>
     body {
       margin: 0;
-      height: 100vh;
-      font-family: 'Arial', sans-serif;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+      background: linear-gradient(180deg, #f8cdda, #fbc2eb);
       display: flex;
       justify-content: center;
       align-items: center;
-      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
-      text-align: center;
+      color: #333;
     }
 
-    .card {
+    .container {
       background: white;
-      padding: 30px 20px;
-      border-radius: 20px;
-      max-width: 320px;
       width: 90%;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      max-width: 360px;
+      border-radius: 25px;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+      animation: fadeIn 1.2s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    img {
+      width: 100%;
+      border-radius: 18px;
+      margin-bottom: 15px;
     }
 
     h1 {
-      font-size: 1.8em;
+      font-size: 1.6em;
       color: #ff4d6d;
+      margin-bottom: 10px;
     }
 
     p {
-      font-size: 1.1em;
+      font-size: 1.05em;
+      margin-bottom: 15px;
     }
 
     button {
-      margin: 10px;
-      padding: 12px 20px;
-      font-size: 1em;
       border: none;
       border-radius: 30px;
+      padding: 12px 20px;
+      font-size: 1em;
+      margin: 8px;
       cursor: pointer;
     }
 
@@ -49,36 +65,67 @@
     }
 
     #no {
-      background: #ccc;
+      background: #ddd;
       position: relative;
+    }
+
+    .music {
+      margin-bottom: 10px;
+      font-size: 0.9em;
+      color: #666;
     }
   </style>
 </head>
+
 <body>
 
-  <div class="card">
-    <h1>💖 ¿Quieres ser mi San Valentín? 💖</h1>
-    <p>Prometo muchos besos, risas y amor 🥰</p>
+  <div class="container" id="card">
+    <img src="foto1.jpg" alt="Nosotros 💖" />
 
-    <button id="yes" onclick="sayYes()">¡Sí! 💕</button>
-    <button id="no" onmouseover="moveNo()">No 😢</button>
+    <div class="music">
+      🎵 LOVE – Kendrick Lamar  
+      <br />
+      <button onclick="playMusic()">▶️ Play</button>
+    </div>
+
+    <h1>Kenni 💖</h1>
+    <p>
+      Amorcin…  
+      desde que estás en mi vida todo se siente más bonito.
+      <br><br>
+      ¿Quieres ser mi San Valentín? 🥰
+    </p>
+
+    <button id="yes" onclick="yesClick()">Sí 💕</button>
+    <button id="no" onmouseover="moveNo()">No ☹</button>
   </div>
 
+  <audio id="song">
+    <source src="https://files.catbox.moe/9z5w0o.mp3" type="audio/mpeg">
+  </audio>
+
   <script>
-    function sayYes() {
-      document.body.innerHTML = `
-        <div style="text-align:center;">
-          <h1 style="color:white;">😍 SABÍA QUE DIRÍAS QUE SÍ 😍</h1>
-          <p style="color:white;font-size:1.3em;">Te amo 💘</p>
-        </div>
+    function playMusic() {
+      document.getElementById("song").play();
+    }
+
+    function yesClick() {
+      document.getElementById("card").innerHTML = `
+        <h1>💘</h1>
+        <p style="font-size:1.2em;">
+          I wish more Valentine’s Day with you
+        </p>
+        <p style="margin-top:20px;">
+          de tu amochis,<br><strong>Luis</strong>
+        </p>
       `;
     }
 
     function moveNo() {
-      const noBtn = document.getElementById("no");
-      const x = Math.random() * 200 - 100;
-      const y = Math.random() * 200 - 100;
-      noBtn.style.transform = `translate(${x}px, ${y}px)`;
+      const btn = document.getElementById("no");
+      const x = Math.random() * 160 - 80;
+      const y = Math.random() * 160 - 80;
+      btn.style.transform = \`translate(\${x}px, \${y}px)\`;
     }
   </script>
 
